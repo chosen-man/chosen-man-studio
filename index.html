@@ -291,7 +291,10 @@
     .cms-header-cta:hover { color:var(--cms-bg); background:#e3c687 }
     .cms-main-cta { background:#dbb873 }
     .cms-main-cta:hover { background:#f1d394 }
-    .cms-main-cta span:last-child,.cms-text-link span:last-child,.cms-header-cta span:last-child { font-size:20px; font-weight:400; transition:transform .35s }
+    .cms-arrow { display:block; flex:none }
+    .cms-easter-copy a,.view-tools a { display:inline-flex; align-items:center; gap:8px }
+    .view-tools button { display:grid; place-items:center }
+    .cms-main-cta span:last-child,.cms-text-link span:last-child,.cms-header-cta span:last-child { transition:transform .35s }
     :is(.cms-main-cta,.cms-header-cta):hover span:last-child { transform:translate(3px,-3px) }
     .cms-text-link { border:1px solid #ffffff48; background:#0b110e45 }
     .cms-text-link:hover { background:#0b110e95 }
@@ -319,11 +322,15 @@
     .compass { position:relative; background:none; border:0; color:#f5d799; padding:0; flex:0 0 56px; height:56px }
     .compass span { position:absolute; left:0; right:0; top:-14px; font:500 10px "JetBrains Mono",monospace }
     .compass g { transform-origin:center; transform:rotate(32deg); transition:transform .86s cubic-bezier(.22,.9,.32,1.28) }
+    .compass:is(:hover,:focus-visible) { color:#fff2c9; filter:drop-shadow(0 0 5px #f4c5678c) }
+    .compass .glint { opacity:0; transform-origin:32px 32px; filter:drop-shadow(0 0 3px #ffcb63) }
     .compass:hover g { transform:rotate(-14deg) }
     .compass[aria-pressed=true] g { transform:rotate(215deg) }
     .rain { opacity:0; background-image:repeating-linear-gradient(108deg,transparent 0 8px,#d9ebff57 9px,transparent 10px 31px); mask-image:repeating-linear-gradient(19deg,#000,transparent 22px,transparent 87px); transition:opacity .6s }
+    .stray { display:none; position:absolute; z-index:1; top:0; left:0; width:clamp(54px,5.5vw,96px); aspect-ratio:3/2 }
+    .stray::before { content:""; display:block; height:100%; background:url(assets/hill-sheep.webp) center/contain no-repeat; filter:grayscale(.65) brightness(.86) }
     .wet img { filter:grayscale(.72) brightness(.68) hue-rotate(82deg) }
-    .wet .rain { opacity:.7; inset:-150px }
+    .wet .rain { z-index:2; opacity:.7; inset:-150px }
     .forecast { font-size:13px; text-shadow:0 1px 4px black }
 
     /* Work and services */
@@ -622,6 +629,32 @@
     }
     @keyframes settle { from { opacity:0; transform:translateY(13px) } }
     @keyframes hills { from { transform:scale(1.065) } }
+    /* A gust lifts the sheep over the barn. Leave the sky clear between passes. */
+    @keyframes gust {
+      0% { transform:translate(102cqw,47cqh); animation-timing-function:ease-out }
+      10% { transform:translate(81cqw,19cqh); animation-timing-function:ease-in-out }
+      17% { transform:translate(73cqw,24cqh); animation-timing-function:ease-in }
+      30%,100% { transform:translate(48cqw,-155%) }
+    }
+    @keyframes valley-gust {
+      0% { transform:translate(102cqw,40cqh) }
+      10% { transform:translate(69cqw,28cqh) }
+      17% { transform:translate(49cqw,33cqh) }
+      30%,100% { transform:translate(-140%,25cqh) }
+    }
+    @keyframes wind-shift {
+      0% { transform:rotate(-8deg) scale(.8) }
+      10% { transform:rotate(14deg) }
+      17% { transform:rotate(-24deg) scale(1.06) }
+      23% { transform:rotate(12deg) }
+      30%,100% { transform:rotate(32deg) scale(.72) }
+    }
+    @keyframes glint {
+      0%,16%,100% { opacity:0 }
+      0% { transform:rotate(12deg) }
+      7% { opacity:1 }
+      16%,100% { transform:rotate(65deg) }
+    }
     @keyframes shower { to { transform:translate(-29px,84px) } }
     @keyframes trail { to { stroke-dashoffset:-90 } }
     @media (prefers-reduced-motion:no-preference) {
@@ -631,7 +664,14 @@
       .hero-copy .cms-hero-actions { animation-delay:.24s }
       .dale img { animation:hills 3s cubic-bezier(.18,.7,.24,1) }
       .wet .rain { animation:shower .42s linear infinite }
-      .wet.offscreen .rain { animation-play-state:paused }
+      .wet { container-type:size }
+      .wet .stray { display:block; animation:gust 14s .55s linear both infinite }
+      .wet .stray::before { animation:wind-shift 14s .55s ease-in-out both infinite }
+      .compass .glint { animation:glint 5.6s 1.2s ease-in-out infinite }
+      .wet.offscreen :is(.rain,.stray),.wet.offscreen .stray::before,.dale.offscreen + .cms-wrap .glint { animation-play-state:paused }
+      @media (max-width:700px) {
+        .wet .stray { animation-name:valley-gust }
+      }
       .cms-project-panel:not([aria-hidden=true]),details[open] p,dialog[open],.cms-nav.is-open,.forecast:not(:empty) { animation:settle .36s ease-out }
     }
     @media (prefers-reduced-motion:reduce) {
@@ -665,20 +705,24 @@
         </svg>
       </a>
       <nav class="cms-nav" id="cms-primary-nav" aria-label="Primary navigation"><a href="#cms-tactical-portfolio" data-i18n="navWork">Work</a><a href="#cms-tactical-work" data-i18n="navCapabilities">Services</a><a href="#cms-tactical-about" data-i18n="navAbout">About</a><a href="#cms-tactical-contact" data-i18n="navContact">Contact</a></nav>
-      <div class="cms-header-actions"><button class="cms-menu-toggle" type="button" aria-expanded="false" aria-controls="cms-primary-nav" hidden><span data-i18n="menuLabel">Menu</span> <span aria-hidden="true">+</span></button><div class="cms-language" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="es" aria-pressed="false">ES</button><button type="button" data-language="yk" aria-pressed="false">YK</button></div><span class="cms-status"><i></i><span data-i18n="availability">Open for projects</span></span><a class="cms-header-cta" href="#cms-tactical-contact"><span data-i18n="headerCta">Start a project</span> <span aria-hidden="true">↗</span></a></div>
+      <div class="cms-header-actions"><button class="cms-menu-toggle" type="button" aria-expanded="false" aria-controls="cms-primary-nav" hidden><span data-i18n="menuLabel">Menu</span> <span aria-hidden="true">+</span></button><div class="cms-language" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="es" aria-pressed="false">ES</button><button type="button" data-language="yk" aria-pressed="false">YK</button></div><span class="cms-status"><i></i><span data-i18n="availability">Open for projects</span></span><a class="cms-header-cta" href="#cms-tactical-contact"><span data-i18n="headerCta">Start a project</span> <span aria-hidden="true"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
     </div>
     <div class="read-progress" aria-hidden="true"></div>
   </header>
 
   <main id="cms-tactical-top">
     <section class="cms-hero">
-      <div class="dale" aria-hidden="true"><img src="assets/dales.webp" fetchpriority="high" alt="" width="1921" height="819"><div class="rain"></div></div>
+      <div class="dale" aria-hidden="true">
+        <img src="assets/dales.webp" fetchpriority="high" alt="" width="1921" height="819">
+        <div class="stray"></div>
+        <div class="rain"></div>
+      </div>
       <div class="cms-wrap">
         <div class="hero-copy">
         <p class="cms-kicker" data-i18n="heroKicker">Web design · App development · IT &amp; security</p>
         <h1 data-i18n-html="heroTitle">Websites built<br><span>to earn their keep.</span></h1>
         <p class="cms-lede" data-i18n="heroLede">I’m Josh. I design websites, build custom apps, and help small businesses keep their IT secure. You’ll work directly with me from the first call to launch.</p>
-        <div class="cms-hero-actions"><a class="cms-main-cta" href="#cms-tactical-contact"><span data-i18n="heroCta">Start a project</span> <span aria-hidden="true">↗</span></a><a class="cms-text-link" href="#cms-tactical-portfolio"><span data-i18n="exploreWork">See my work</span> <span aria-hidden="true">↓</span></a></div>
+        <div class="cms-hero-actions"><a class="cms-main-cta" href="#cms-tactical-contact"><span data-i18n="heroCta">Start a project</span> <span aria-hidden="true"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="cms-text-link" href="#cms-tactical-portfolio"><span data-i18n="exploreWork">See my work</span> <span aria-hidden="true"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span></a></div>
         </div>
         <div class="horizon">
           <p class="cms-service-area" data-i18n="serviceArea">Westminster, Maryland  /  Working nationwide</p>
@@ -689,6 +733,7 @@
               <circle cx="32" cy="32" r="27" stroke-dasharray="1 4.3014" stroke-width="3"/>
               <circle cx="32" cy="32" r="24" opacity=".6"/>
               <path d="M32 0v8M32 56v8M0 32h8M56 32h8"/>
+              <path class="glint" stroke="none" fill="#fffbe2" d="M32 0Q32.7 7.3 40 8Q32.7 8.7 32 16Q31.3 8.7 24 8Q31.3 7.3 32 0Z"/>
               <g><path d="M32 11l5 21H27Z" fill="currentColor"/><path d="M32 53l5-21H27Z"/></g>
             </svg>
           </button>
@@ -721,7 +766,7 @@
             <h3 id="romeo-name">Romeo’s Contracting</h3>
             <p data-i18n="romeoBody">A remodeling website for a Maryland contractor. Homeowners can browse finished rooms, check service areas, and request an estimate from their phone.</p>
             <details class="cms-project-detail"><summary><span data-i18n="insideProject">A closer look</span></summary><p data-i18n="romeoDetail">I put the contractor’s own photography first. The project gallery gives homeowners a feel for the finish, with an estimate link close by when they’re ready to ask about their own home.</p></details>
-            <div class="project-links"><a class="cms-work-link" href="https://romeoscontracting.com" target="_blank" rel="noopener noreferrer"><span data-i18n="romeoLink">Visit website</span> ↗</a><a class="cms-work-link" data-for="web" href="#cms-tactical-contact"><span data-i18n="similarWeb">Plan my website</span> →</a></div>
+            <div class="project-links"><a class="cms-work-link" href="https://romeoscontracting.com" target="_blank" rel="noopener noreferrer"><span data-i18n="romeoLink">Visit website</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="cms-work-link" data-for="web" href="#cms-tactical-contact"><span data-i18n="similarWeb">Plan my website</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
           </div>
         </article>
         <article class="cms-work-item driver" aria-labelledby="driver-name">
@@ -750,7 +795,7 @@
             <h3 id="driver-name">Driver Driver</h3>
             <p data-i18n="driverBody">A handheld gaming app for comparing graphics drivers and tracking which ones work best with each game and emulator.</p>
             <details class="cms-project-detail"><summary><span data-i18n="insideProject">A closer look</span></summary><p data-i18n="driverDetail">I built the layout around two thumbs and a landscape screen. Players can compare releases side by side, check community reports, and keep their own test notes private on the device.</p></details>
-            <div class="project-links"><a class="cms-work-link" href="https://github.com/chosen-man/driver-driver" target="_blank" rel="noopener noreferrer"><span data-i18n="driverLink">View on GitHub</span> ↗</a><a class="cms-work-link" data-for="app" href="#cms-tactical-contact"><span data-i18n="similarApp">Discuss my app</span> →</a></div>
+            <div class="project-links"><a class="cms-work-link" href="https://github.com/chosen-man/driver-driver" target="_blank" rel="noopener noreferrer"><span data-i18n="driverLink">View on GitHub</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="cms-work-link" data-for="app" href="#cms-tactical-contact"><span data-i18n="similarApp">Discuss my app</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
           </div>
         </article>
       </div>
@@ -780,10 +825,10 @@
   <p data-i18n="securityBody">Secure hosting, account access, backups, vendor choices, website and app reviews, and incident readiness. Backed by extensive specialized experience across Army Intelligence, the NSA, and the CIA.</p>
   <ul><li data-i18n="securityPointA">Access, backups, hosting, and vendor choices</li><li data-i18n="securityPointB">Website and application security reviews</li><li data-i18n="securityPointC">Priorities you can act on, at a sensible scope</li></ul>
 </div></div>
-          <a class="cms-selector-cta" href="#cms-tactical-contact" id="cms-project-start"><span data-i18n="selectedCta">Let’s talk about this</span> <span aria-hidden="true">↗</span></a>
+          <a class="cms-selector-cta" href="#cms-tactical-contact" id="cms-project-start"><span data-i18n="selectedCta">Let’s talk about this</span> <span aria-hidden="true"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
         </div>
         <div class="cms-terminal-foot"><button class="cms-egg-trigger" id="cms-egg-trigger" type="button" aria-expanded="false" aria-controls="cms-easter-egg">CMS / FIELD NOTE 001</button><span aria-hidden="true">✧</span></div>
-        <aside class="cms-easter-egg" id="cms-easter-egg" aria-hidden="true" inert><div class="cms-easter-inner"><div class="cms-easter-copy"><span><strong>Yorkshire mode: proper.</strong>Tha found the field note.</span><a href="https://www.youtube.com/watch?v=tE8d-uGmIWk" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div><div class="cms-video"><iframe id="cms-easter-video" data-src="https://www.youtube-nocookie.com/embed/tE8d-uGmIWk?rel=0" title="Sean Bean: Yorkshireman compilation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></aside>
+        <aside class="cms-easter-egg" id="cms-easter-egg" aria-hidden="true" inert><div class="cms-easter-inner"><div class="cms-easter-copy"><span><strong>Yorkshire mode: proper.</strong>Tha found the field note.</span><a href="https://www.youtube.com/watch?v=tE8d-uGmIWk" target="_blank" rel="noopener noreferrer">Open on YouTube <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="cms-video"><iframe id="cms-easter-video" data-src="https://www.youtube-nocookie.com/embed/tE8d-uGmIWk?rel=0" title="Sean Bean: Yorkshireman compilation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></aside>
       </div>
         <article class="cms-card-collaboration">
           <div class="map-copy">
@@ -871,7 +916,7 @@
         <p class="cms-contact-copy" data-i18n="contactBody">A link to your current site, a sketch of an idea, or a few lines about the problem will do. I’ll read it myself and get back to you.</p>
         <p class="cms-small-label" data-i18n="directEmail">Prefer to email directly?</p>
         <div class="email-row">
-          <a class="cms-direct-email" href="mailto:hello@chosenman.studio">hello@chosenman.studio <span aria-hidden="true">↗</span></a>
+          <a class="cms-direct-email" href="mailto:hello@chosenman.studio">hello@chosenman.studio <span aria-hidden="true"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
           <button type="button" hidden data-label="copyAddress"><i data-lucide="copy" aria-hidden="true"></i></button>
         </div>
         <div role="status" id="address-status"></div>
@@ -885,7 +930,7 @@
         <label for="cms-brief-message" data-i18n="briefMessage">What would you like help with?</label>
         <textarea id="cms-brief-message" name="message" rows="4" maxlength="1200" required aria-describedby="cms-brief-hint"></textarea>
         <p id="cms-brief-hint" class="cms-form-hint" data-i18n="briefHint">Please leave out passwords and sensitive details.</p>
-        <div class="cms-brief-actions"><button class="cms-main-cta" type="submit"><span data-i18n="briefSend">Open email draft</span> <span aria-hidden="true">↗</span></button><button type="button" class="cms-copy-brief"><span data-i18n="briefCopy">Copy note</span></button></div>
+        <div class="cms-brief-actions"><button class="cms-main-cta" type="submit"><span data-i18n="briefSend">Open email draft</span> <span aria-hidden="true"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button><button type="button" class="cms-copy-brief"><span data-i18n="briefCopy">Copy note</span></button></div>
         <p class="cms-form-hint" data-i18n="briefNotice">Review and send in your email app. This site doesn’t store your note.</p>
         <p class="cms-brief-feedback" id="cms-brief-feedback" role="status"></p>
       </form>
@@ -902,9 +947,9 @@
     <div class="dialog-head"><h2 id="view-title" aria-live="polite"></h2><button type="button" data-label="magnify" aria-pressed="false"><i data-lucide="zoom-in" aria-hidden="true"></i></button><button type="button" data-label="close" data-close>×</button></div>
     <div class="view-frame"><img alt=""></div>
     <div class="view-tools">
-      <button type="button" data-label="previous" data-step="-1">←</button>
-      <a target="_blank" rel="noopener noreferrer"></a>
-      <button type="button" data-label="next" data-step="1">→</button>
+      <button type="button" data-label="previous" data-step="-1"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+      <a target="_blank" rel="noopener noreferrer"><span></span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" data-label="next" data-step="1"><svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
     </div>
   </dialog>
   <dialog class="tin" aria-labelledby="tin-title">
@@ -1457,7 +1502,7 @@
         const title = item.querySelector('h3').textContent + ' / ' + slide.textContent;
         viewer.querySelector('h2').textContent = title;
         viewer.querySelector('a').href = link.href;
-        viewer.querySelector('a').textContent = link.textContent;
+        viewer.querySelector('a span').textContent = link.querySelector('span').textContent;
         preview.src = slide.dataset.image;
         preview.alt = title;
         if (!viewer.open) viewer.showModal();
