@@ -17,7 +17,7 @@ The repository is structured for static hosting, including GitHub Pages.
 ## Interactive features
 
 - The Dales panorama in `assets/dales.webp` is original generated artwork. The compass changes the weather. The X on the collaboration map opens the biscuit tin. Both are optional, with reduced motion support.
-- Selected work uses website captures from romeoscontracting.com and the four screenshots from Driver Driver v0.9.0. The device frames are CSS. Each preview has a zoomable gallery and links to the live project and the corresponding contact option.
+- Selected work uses website captures from romeoscontracting.com and the four screenshots from Driver Driver v0.9.2. The device frames are CSS. Each preview has a zoomable gallery and links to the live project and the corresponding contact option.
 - For a portfolio refresh, update the initial image, the respective `data-image` paths, any displayed version, and the JSON-LD image. Check each tab and the full-size viewer, including zoom and keyboard controls.
 
 - The project selector introduces websites, apps, and IT/security consulting. Its contact link carries the selected service into the project brief.
