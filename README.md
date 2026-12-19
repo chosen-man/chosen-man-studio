@@ -2,6 +2,10 @@
 
 The standalone website for Chosen Man Studio, an independent web design and development practice.
 
+## Driver Driver
+
+The [Android app page](https://chosenman.studio/driver-driver/) uses the official app mark and Space Grotesk from the app repository. Its font license is in `driver-driver/OFL.txt`. The four screenshots share the homepage assets. When releasing a new version, update the direct APK link, version, metadata and screenshots in `driver-driver/index.html`. Check the tag and filename against GitHub Releases, refresh `share.png` from the page preview at 1200 × 630, and update the sitemap.
+
 ## Brand assets
 
 The live site uses the compact gold rose in the header, footer, browser icons, and structured metadata. The full emblem, light and dark horizontal lockups, one-color marks, and social-sharing card are published in `assets/brand` and mirrored in the sibling `Chosen-Man-Studio-Logo` working folder.
