@@ -18,12 +18,15 @@ header nav a:hover,.studio:hover{text-decoration:underline}
 .mark{width:clamp(58px,5vw,78px);height:auto}
 h1{font-size:clamp(48px,6.4vw,98px);letter-spacing:-.048em;line-height:1.02;margin:15px 0 24px}
 .intro>p:first-of-type{font-size:clamp(18px,1.56vw,23px);line-height:1.48;max-width:37ch;letter-spacing:-.012em;text-wrap:pretty}
-.downloads{gap:1.45em;margin-top:34px;flex-wrap:wrap;font-size:clamp(15px,1.25vw,19px)}
-.cta{background:var(--pine);text-decoration:none;color:white;padding:16px 22px;border-radius:10px;gap:11px}
-.cta svg,.cta span{color:var(--accent)}
-.cta span{font-size:.86em;font-weight:500}
+.downloads{gap:14px;margin-top:34px;flex-wrap:wrap;font-size:clamp(15px,1.25vw,19px)}
+.cta,.star{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:15px 20px;border:1px solid var(--pine);border-radius:10px;text-decoration:none}
+.cta{background:var(--pine);color:white}
+.cta svg{color:var(--accent)}
 .cta:hover{background:var(--ink)}
-.requirements{margin-top:16px;font-size:14px;color:var(--soft)}
+.star{border-color:#8da89e}
+.star:hover{background:#deebe2;border-color:var(--pine)}
+.star:hover svg{fill:currentColor}
+.requirements{margin-top:16px;font-size:14px;color:var(--soft);text-wrap:balance}
 figure{min-width:0}
 .device{container-type:inline-size;padding-block:4%;display:grid;justify-items:center}
 .console { position:relative; width:100%; display:grid; grid-template-columns:15fr 70fr 15fr; border-radius:7cqw; padding:2.3cqw .6cqw; background:linear-gradient(155deg,#414440,#191d1a 33%,#282d29 66%,#101412); box-shadow:inset 0 .27cqw .3cqw #ffffff59,inset 0 -.3cqw .3cqw #000,0 .6cqw #090d0a,0 4cqw 4cqw #12281a30,0 1cqw 1cqw #12261c42; transition:transform .5s ease }
@@ -73,7 +76,7 @@ dialog img{display:block;max-width:100%;height:auto}
 button{background:var(--accent);color:var(--ink);border:0;border-radius:7px;padding:10px 17px;cursor:pointer;font-size:16px;font-weight:650}
 @media(max-width:1050px){
   .hero{grid-template-columns:42% 55%;gap:3%}
-  .downloads{gap:16px}.cta{padding:15px;gap:8px}
+  .downloads{gap:10px}.cta,.star{padding:14px 10px;gap:7px}
   .requirements{max-width:38ch}
   .split{gap:6%}
 }
@@ -88,7 +91,7 @@ button{background:var(--accent);color:var(--ink);border:0;border-radius:7px;padd
   .intro>p:first-of-type{margin-top:22px;max-width:48ch}
   .requirements{max-width:none;margin-top:12px}
   .downloads{margin-top:24px;gap:20px}
-  .cta{padding:14px 18px}
+  .cta,.star{padding:14px 18px}
   figcaption{margin-top:12px}
   .split p,.updates p,li{max-width:none}
   .updates{flex-wrap:wrap}
@@ -101,8 +104,8 @@ button{background:var(--accent);color:var(--ink);border:0;border-radius:7px;padd
   .studio img{width:24px;height:24px}
   header nav{gap:12px}
   .hero{padding-block:36px;gap:28px}
-  .downloads{gap:15px;font-size:15px}
-  .cta{padding:14px;gap:6px}
+  .downloads{gap:10px;font-size:15px}
+  .cta,.star{padding:14px 10px;gap:6px;flex:auto}
   .cta svg{width:18px}
   .requirements{font-size:13px}
   .screen{border-width:1.2cqw}
@@ -119,7 +122,8 @@ button{background:var(--accent);color:var(--ink);border:0;border-radius:7px;padd
   header nav,.downloads{gap:10px}
   .studio{font-size:14px}
   .downloads,header,figcaption nav a{font-size:13px}
-  .cta{padding:13px 10px}
+  .cta,.star{padding:12px 6px}
+  .requirements{font-size:12px}
   summary span{display:block;margin:4px 0 0}
 }
 @media(prefers-reduced-motion:reduce){.console{transition:none}}

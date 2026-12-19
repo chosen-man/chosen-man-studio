@@ -21,16 +21,15 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Driver Driver on an Android handheld with the Adreno 740 driver list open">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="site-schema">
   {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
     "@id": "https://chosenman.studio/#driver-driver",
     "name": "Driver Driver",
     "url": "https://chosenman.studio/driver-driver/",
-    "downloadUrl": "https://github.com/chosen-man/driver-driver/releases/download/v0.9.2/Driver-Driver-v0.9.2.apk",
+    "downloadUrl": "https://github.com/chosen-man/driver-driver/releases/latest",
     "installUrl": "https://github.com/chosen-man/driver-driver#first-download",
-    "softwareVersion": "0.9.2",
     "operatingSystem": "Android 8.0 or later",
     "applicationCategory": "UtilitiesApplication",
     "description": "Find and download Turnip and Adreno GPU driver archives for Android emulators and keep a local record of which build worked for each game.",
@@ -40,6 +39,7 @@
     "author": { "@type": "Organization", "name": "Chosen Man Studio", "url": "https://chosenman.studio/" }
   }
   </script>
+  <script defer src="release.js"></script>
 </head>
 <body>
   <header class="wrap">
@@ -53,10 +53,10 @@
         <h1 id="name">Driver Driver</h1>
         <p>Find Turnip and Adreno GPU drivers for Android emulators. Keep track of which build worked for each game.</p>
         <div class="downloads">
-          <a class="cta" href="https://github.com/chosen-man/driver-driver/releases/download/v0.9.2/Driver-Driver-v0.9.2.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download APK <span>v0.9.2</span></a>
-          <a class="release" href="https://github.com/chosen-man/driver-driver/releases/latest">Latest release</a>
+          <a class="cta" data-dd-download href="https://github.com/chosen-man/driver-driver/releases/latest"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download APK</a>
+          <a class="star" href="https://github.com/chosen-man/driver-driver" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7L12 18l-6.3 3.4 1.2-7-5.1-5 7.1-1Z"/></svg>Star on GitHub</a>
         </div>
-        <p class="requirements">Free for Android 8.0 and up. No root or login required.</p>
+        <p class="requirements"><a class="release" data-dd-version href="https://github.com/chosen-man/driver-driver/releases/latest">Latest release</a> · Free for Android 8.0+ · No root or login</p>
       </div>
       <figure aria-label="Screenshots from a Retroid Pocket 6">
         <div class="device">
@@ -122,6 +122,7 @@
   </main>
   <footer class="wrap">
     <a href="https://github.com/chosen-man/driver-driver">Star Driver Driver on GitHub</a>
+    <a href="https://github.com/chosen-man/driver-driver/blob/main/LICENSE">APK license</a>
     <a href="https://github.com/chosen-man/driver-driver/issues/new">Report a problem</a>
     <a href="/">Chosen Man Studio</a>
   </footer>

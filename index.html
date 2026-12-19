@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Veteran-owned bespoke web design, custom app development, and practical IT and security consulting for clients nationwide.">
   <meta name="twitter:image" content="https://chosenman.studio/assets/chosen-man-social-v4.png">
   <meta name="twitter:image:alt" content="Chosen Man Studio Yorkshire rose over a bright technical grid and Northern landscape">
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="site-schema">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -107,7 +107,6 @@
         "url": "https://chosenman.studio/driver-driver/",
         "image": "https://chosenman.studio/assets/work/dd-092-home.png",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "0.9.2",
         "downloadUrl": "https://github.com/chosen-man/driver-driver/releases/latest",
         "isAccessibleForFree": true,
         "operatingSystem": "Android 8.0 and newer",
@@ -129,6 +128,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script defer src="driver-driver/release.js"></script>
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <style>
     html { scroll-behavior: smooth; background: #0B110E; }
@@ -350,6 +350,9 @@
     .project-links { display:flex; gap:0 26px; flex-wrap:wrap }
     .project-links a:first-child { color:var(--cms-primary); border-color:#ffffff54 }
     .project-links a:hover { border-color:var(--cms-brass) }
+    .driver .project-links { display:grid; grid-template-columns:repeat(2, max-content); justify-items:start }
+    .driver .github-star { gap:7px }
+    .driver .github-star:hover svg { fill:currentColor }
     .cms-work-type { display:block; margin-bottom:16px; color:#dbbb81; font:400 12px "JetBrains Mono",monospace }
     .cms-work-link { display:inline-flex; gap:16px; align-items:center; margin-top:20px; border-bottom:1px solid currentColor }
     .cms-project-detail { border-bottom:1px solid var(--cms-border) }
@@ -794,11 +797,16 @@
             </div>
           </div>
           <div class="cms-work-copy">
-            <span class="cms-work-type" data-i18n="driverType">Android app  /  v0.9.2</span>
+            <span class="cms-work-type"><span data-i18n="driverType">Android app</span><span data-dd-version hidden></span></span>
             <h3 id="driver-name"><a href="/driver-driver/">Driver Driver</a></h3>
             <p data-i18n="driverBody">Find and download Turnip and Adreno drivers for Android emulators. Save the build that worked for each game so you can find it again.</p>
             <details class="cms-project-detail"><summary><span data-i18n="insideProject">A closer look</span></summary><p data-i18n="driverDetail">I built the layout around two thumbs and a landscape screen. Players can compare releases side by side, check community reports, and keep their own test notes private on the device.</p></details>
-            <div class="project-links"><a class="cms-work-link" href="https://github.com/chosen-man/driver-driver/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="driverLink">Download APK</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="cms-work-link" href="https://github.com/chosen-man/driver-driver#first-download" target="_blank" rel="noopener noreferrer"><span data-i18n="driverGuide">GitHub guide</span></a><a class="cms-work-link" data-for="app" href="#cms-tactical-contact"><span data-i18n="similarApp">Discuss my app</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+            <div class="project-links">
+              <a data-dd-download class="cms-work-link" href="https://github.com/chosen-man/driver-driver/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="driverLink">Download APK</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a class="cms-work-link github-star" href="https://github.com/chosen-man/driver-driver" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7L12 18l-6.3 3.4 1.2-7-5.1-5 7.1-1Z"/></svg><span data-i18n="driverStar">Star on GitHub</span></a>
+              <a class="cms-work-link" href="https://github.com/chosen-man/driver-driver#first-download" target="_blank" rel="noopener noreferrer"><span data-i18n="driverGuide">GitHub guide</span></a>
+              <a class="cms-work-link" data-for="app" href="#cms-tactical-contact"><span data-i18n="similarApp">Discuss my app</span> <svg class="cms-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+            </div>
           </div>
         </article>
       </div>
@@ -987,8 +995,9 @@
     "cardFourTitle": "You’ll work with me, <em>start to finish.</em>",
     "cardFourBody": "Tell me what you’ve got in mind and what you’d like to spend. We’ll decide what’s worth doing first, and I’ll put the work and the price in writing.",
     "portfolioTitle": "Selected work",
-    "driverType": "Android app  /  v0.9.2",
+    "driverType": "Android app",
     "driverLink": "Download APK",
+    "driverStar": "Star on GitHub",
     "driverGuide": "GitHub guide",
     "driverBody": "Find and download Turnip and Adreno drivers for Android emulators. Save the build that worked for each game so you can find it again.",
     "romeoType": "Web design & development",
@@ -1094,8 +1103,9 @@
     "cardFourTitle": "Trabajarás conmigo <em>de principio a fin.</em>",
     "cardFourBody": "Cuéntame tu idea y cuánto quieres invertir. Decidiremos por dónde empezar y te daré por escrito los detalles y el precio.",
     "portfolioTitle": "Proyectos",
-    "driverType": "App Android  /  v0.9.2",
+    "driverType": "App Android",
     "driverLink": "Descargar APK",
+    "driverStar": "Dar una estrella",
     "driverGuide": "Guía en GitHub",
     "driverBody": "Descarga controladores Turnip y Adreno para emuladores de Android. Guarda la versión que te funcionó con cada juego para volver a encontrarla.",
     "romeoType": "Diseño y desarrollo web",
@@ -1201,8 +1211,9 @@
     "cardFourTitle": "It’s me tha’ll deal wi’, <em>start to finish.</em>",
     "cardFourBody": "Tell me what tha’s planning and what tha’s comfortable spending. We’ll work out what wants doing first and I’ll put t’price in writing.",
     "portfolioTitle": "A bit o’ work",
-    "driverType": "Android app  /  v0.9.2",
+    "driverType": "Android app",
     "driverLink": "Get the APK",
+    "driverStar": "Star on GitHub",
     "driverGuide": "GitHub guide",
     "driverBody": "Download Turnip and Adreno drivers for thy Android emulators. Jot down which one worked so tha can find it again next time.",
     "romeoType": "Web design & development",
@@ -1507,6 +1518,7 @@
         const preview = viewer.querySelector('img');
         const title = item.querySelector('h3').textContent + ' / ' + slide.textContent;
         viewer.querySelector('h2').textContent = title;
+        viewer.querySelector('a').toggleAttribute('data-dd-download', link.hasAttribute('data-dd-download'));
         viewer.querySelector('a').href = link.href;
         viewer.querySelector('a span').textContent = link.querySelector('span').textContent;
         preview.src = slide.dataset.image;
