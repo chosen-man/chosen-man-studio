@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -16,10 +16,10 @@
   <meta property="og:url" content="https://chosenman.studio/driver-driver/">
   <meta property="og:title" content="Driver Driver for Android">
   <meta property="og:description" content="Find Turnip and Adreno GPU driver builds. Remember which one worked for each game.">
-  <meta property="og:image" content="https://chosenman.studio/driver-driver/share.png">
+  <meta property="og:image" content="https://chosenman.studio/driver-driver/share.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Driver Driver on an Android handheld with the Adreno 740 driver list open">
+  <meta property="og:image:alt" content="Driver Driver on an Android handheld showing the last step in Simple mode">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json" id="site-schema">
   {
@@ -33,8 +33,8 @@
     "operatingSystem": "Android 8.0 or later",
     "applicationCategory": "UtilitiesApplication",
     "description": "Find and download Turnip and Adreno GPU driver archives for Android emulators and keep a local record of which build worked for each game.",
-    "image": "https://chosenman.studio/driver-driver/share.png",
-    "screenshot": "https://chosenman.studio/assets/work/dd-092-home.png",
+    "image": "https://chosenman.studio/driver-driver/share.png?v=2",
+    "screenshot": "https://chosenman.studio/assets/work/dd-093-simple-home.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": { "@type": "Organization", "name": "Chosen Man Studio", "url": "https://chosenman.studio/" }
   }
@@ -62,20 +62,21 @@
         <div class="device">
           <div class="console">
             <div class="grip" aria-hidden="true"><i class="stick"></i><i class="pad"></i><b></b></div>
-            <a class="screen" id="zoom" href="/assets/work/dd-092-home.png" aria-label="Enlarge the selected screenshot">
-              <img id="preview" src="/assets/work/dd-092-home.png" width="1920" height="1080" alt="Drivers for the detected Adreno 740 on a Retroid Pocket 6" fetchpriority="high">
+            <a class="screen" id="zoom" href="/assets/work/dd-093-simple-home.png" aria-label="Enlarge the selected screenshot">
+              <img id="preview" src="/assets/work/dd-093-simple-home.png" width="1920" height="1080" alt="Simple mode showing the downloaded driver and the next step on a Retroid Pocket 6" fetchpriority="high">
             </a>
             <div class="grip" aria-hidden="true"><i class="keys"></i><i class="stick"></i><b></b></div>
           </div>
         </div>
         <figcaption>
           <nav aria-label="Select a screenshot" id="shots">
-            <a href="/assets/work/dd-092-home.png" aria-current="true" data-alt="Drivers for the detected Adreno 740 on a Retroid Pocket 6">Drivers</a>
-            <a href="/assets/work/dd-092-library.png" data-alt="Downloaded archives and the option to log a game test">My drivers</a>
-            <a href="/assets/work/dd-092-games.png" data-alt="Searching for a game to see community reports">Games</a>
-            <a href="/assets/work/dd-092-settings.png" data-alt="The settings for new app releases on GitHub">Updates</a>
+            <a href="/assets/work/dd-093-simple-home.png" aria-current="true" data-alt="Simple mode showing the downloaded driver and the next step on a Retroid Pocket 6">Simple</a>
+            <a href="/assets/work/dd-093-home.png" data-alt="Advanced driver search for the detected Adreno 740">Drivers</a>
+            <a href="/assets/work/dd-093-library.png" data-alt="Downloaded archives and the option to log a game test">Saved</a>
+            <a href="/assets/work/dd-093-search.png" data-alt="Searching for a game to see community reports">Games</a>
+            <a href="/assets/work/dd-093-app-updates.png" data-alt="The settings for new app releases on GitHub">Updates</a>
           </nav>
-          <p id="caption" aria-live="polite">See which builds match your GPU.</p>
+          <p id="caption" aria-live="polite">Follow the three steps in Simple mode.</p>
         </figcaption>
       </figure>
     </section>
@@ -109,7 +110,7 @@
         <a href="https://github.com/chosen-man/driver-driver#first-download">Follow the illustrated setup guide</a>
       </div>
       <ol>
-        <li>Install the APK. In <strong>Drivers</strong>, choose a folder you can find again, such as <strong>Documents / Drivers</strong>.</li>
+        <li>Install the APK. Choose <strong>Simple</strong> for a guided first download or <strong>Advanced</strong> to browse and compare builds. Pick a folder you can find again, such as <strong>Documents / Drivers</strong>.</li>
         <li>Download one compatible build. In your emulator’s GPU driver menu, open the creator’s folder and select the archive.</li>
         <li>Play the same scene again. Use <strong>My drivers → Log test</strong> to record the result. If it’s worse, switch back to <strong>System</strong> or your last working build in the emulator.</li>
       </ol>
@@ -126,7 +127,7 @@
     <a href="https://github.com/chosen-man/driver-driver/issues/new">Report a problem</a>
     <a href="/">Chosen Man Studio</a>
   </footer>
-  <dialog aria-labelledby="full-title"><div><span id="full-title"></span><button type="button" autofocus>Close</button></div><img alt="" width="1920" height="1080"></dialog>
-  <script src="gallery.js"></script>
+  <dialog aria-labelledby="full-title"><div><span id="full-title">Driver Driver</span><button type="button" autofocus>Close</button></div><img src="/assets/work/dd-093-simple-home.png" alt="" width="1920" height="1080"></dialog>
+  <script src="gallery.js?v=2"></script>
 </body>
 </html>

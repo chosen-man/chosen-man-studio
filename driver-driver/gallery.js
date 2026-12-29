@@ -3,7 +3,8 @@ const preview = document.getElementById('preview')
 const zoom = document.getElementById('zoom')
 const dialog = document.querySelector('dialog')
 const captions = [
-  'See which builds match your GPU.',
+  'Follow the three steps in Simple mode.',
+  'Browse and compare builds in Advanced mode.',
   'Pin a working driver and log a test for each game.',
   'Look up what other players tried in EmuReady.',
   'Check for new versions of Driver Driver.'

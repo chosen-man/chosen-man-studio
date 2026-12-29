@@ -1,38 +1,39 @@
 # Chosen Man Studio
 
-The standalone website for Chosen Man Studio, an independent web design and development practice.
+[Chosen Man Studio](https://chosenman.studio/) is an independent web design, app development and IT and security consulting studio based in Westminster, Maryland. GitHub Pages publishes the root of `main` to the domain in `CNAME`. There is no application build step.
+
+## Preview
+
+Serve the repository root on localhost with `python3 -m http.server 8080 --bind 127.0.0.1` and open [the homepage](http://127.0.0.1:8080/). Serving from the root keeps the app page and its absolute URLs working.
+
+## Homepage
+
+The markup, styles, JavaScript and English, Spanish and Yorkshire translations live in `index.html`. Static English markup, service descriptions, project links and direct email work without JavaScript. Only the language preference is written to local storage.
+
+- The compass cycles through the three illustrated Yorkshire Dales scenes. The map’s X opens the biscuit tin. The field note loads a YouTube embed only when opened and removes it when closed.
+- Each project uses a small WebP preview. The project viewer loads full screenshots on demand. The first two screens per project also form the short, captioned showreel. Its play button starts paused for visitors who prefer reduced motion.
+- **Try a design** shows three sample homepages. The optional photo uses a temporary browser object URL. Replacing or removing the photo releases that URL. The photo, filename and file contents stay out of the inquiry, storage and network requests.
+- Visitors can explicitly add a style or project reference to a note. Changing to an unrelated service clears the reference while keeping their typed message.
+- The contact form prepares a draft for `hello@chosenman.studio`. The visitor reviews and sends it in their mail app. A copy option, manual selection fallback and direct email link are available. There is no form backend.
+
+## Portfolio and brand
+
+The public projects are [Romeo’s Contracting](https://romeoscontracting.com/), [Driver Driver](https://chosenman.studio/driver-driver/), [Toybox Arcade](https://pocket-arcade-puzzle-club.badcompanyjbb.chatgpt.site/) and [Website Studio](https://website-studio-jbb.badcompanyjbb.chatgpt.site/). The screenshots in `assets/work/` come from the actual sites or published app guide. Device settings, the Dales scenery and the example photos in `assets/concepts/` use generated artwork.
+
+For a portfolio refresh, update the small stage preview, gallery `data-image` paths, translated text and JSON-LD. Check the device alignment, the second-screen hover, all gallery controls and links. Keep the displayed showreel duration consistent with the number of frames and `stepDuration`.
+
+The gold Yorkshire rose, lockups and sharing assets live in `assets/brand/` and the sibling brand folder. The homepage uses local Inter, Newsreader and JetBrains Mono files with licenses in `assets/fonts/`. The inline Lucide subset includes its own initializer. See `assets/lucide-LICENSE.txt` for notices.
 
 ## Driver Driver
 
-The [Android app page](https://chosenman.studio/driver-driver/) uses the official app mark and Space Grotesk from the app repository. Its font license is in `driver-driver/OFL.txt`. The four screenshots share the homepage assets. The homepage, its screenshot viewer and the app page use `driver-driver/release.js` to resolve the [latest stable GitHub release](https://github.com/chosen-man/driver-driver/releases/latest). The version label, download target and structured metadata follow the same release.
+The [Android app page](https://chosenman.studio/driver-driver/) uses the official app mark and Space Grotesk. Its font license is in `driver-driver/OFL.txt`. The five screens shared with the studio gallery come from [the v0.9.3 guide](https://github.com/chosen-man/driver-driver/tree/v0.9.3/docs/screenshots/guide). The 1200 × 630 `share.png` shows Simple mode without a release number.
 
-To ship an update, publish the signed `Driver-Driver-vX.Y.Z.apk` on the matching `vX.Y.Z` GitHub release and mark it latest. No website edit is needed. A draft, prerelease, missing or empty APK, mismatched URL or unavailable API leaves a link to GitHub's latest release page. That link works with JavaScript disabled too. The app and website use the same tag and filename checks.
+Both pages use `driver-driver/release.js` to check the latest public GitHub release without credentials or a referrer. The download target, version label and structured metadata follow the same release. To ship an update, publish the signed `Driver-Driver-vX.Y.Z.apk` on the matching `vX.Y.Z` GitHub release and mark it latest. A draft, prerelease, missing or empty APK, mismatched URL or unavailable API leaves a link to the [latest release](https://github.com/chosen-man/driver-driver/releases/latest). This fallback also works without JavaScript.
 
-When the interface changes, refresh the screenshots and the 1200 × 630 `share.png` page preview, then update the sitemap.
+## Before publishing
 
-## Brand assets
-
-The live site uses the compact gold rose in the header, footer, browser icons, and structured metadata. The full emblem, light and dark horizontal lockups, one-color marks, and social-sharing card are published in `assets/brand` and mirrored in the sibling `Chosen-Man-Studio-Logo` working folder.
-
-## Local preview
-
-Open `index.html` in a browser. The page has no build step and uses Google Fonts and Lucide icons. The browser makes a public release check against api.github.com on page load and when returning to a tab after a minute. It sends no credentials or referrer.
-
-## Publishing
-
-The repository is structured for static hosting, including GitHub Pages.
-
-## Interactive features
-
-- The Dales panorama in `assets/dales.webp` is original generated artwork. The compass changes the weather. The X on the collaboration map opens the biscuit tin. Both are optional, with reduced motion support.
-- Selected work uses website captures from romeoscontracting.com and the four screenshots from Driver Driver v0.9.2. The device frames are CSS. Each preview has a zoomable gallery and links to the live project and the corresponding contact option.
-- For a portfolio refresh, update the initial image, the respective `data-image` paths and the JSON-LD image. Check each tab and the full-size viewer, including zoom and keyboard controls.
-
-- The project selector introduces websites, apps, and IT/security consulting. Its contact link carries the selected service into the project brief.
-- The brief opens a `mailto:` draft addressed to `hello@chosenman.studio`. The visitor must review and send it in their email app. Copy brief and a direct email link are also available. There is no submission backend, and the site does not store brief contents.
-- Project notes and common questions use native disclosure elements. Core content and the direct email link remain usable without JavaScript.
-- English, Spanish, and Yorkshire copy live in the inline `translations` object. Only the language preference is stored locally.
-- Mobile navigation supports Escape and closes after choosing a section. Focus indicators and reduced-motion preferences are respected.
-- The hidden field-note video loads only after activation and unloads when closed.
-
-Before publishing, check all three languages at desktop and narrow phone widths, the project-to-brief handoff, email draft and copy fallback, disclosures, keyboard navigation, and the no-JavaScript contact fallback. Keep the sitemap modification date aligned with meaningful page changes.
+1. Check the homepage in all three languages from 320 px through large desktop widths, with keyboard, touch, reduced motion and JavaScript disabled.
+2. Play through the reel, try zoom and swipe in each gallery, then add and remove a project reference. Check a valid and invalid photo, switching styles and returning to the sample images.
+3. Check that form values survive a language switch. Inspect a test draft locally without sending it and check clipboard denial. Verify the direct email fallback.
+4. Check the app gallery, guide and latest release fallback. Use a release fixture for repeated tests to avoid rate limiting the public GitHub API.
+5. Validate both HTML files, confirm the sitemap dates and run `git diff --check`. After Pages finishes building, compare the public HTML and assets with the commit and repeat the critical journeys on the live domain.
